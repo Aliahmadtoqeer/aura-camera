@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>AURA Camera</title>
+<meta name="description" content="Put any clip inside a real window in your room and shoot your reel. AR window camera for creators.">
+<meta name="theme-color" content="#0b2327">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AURA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 32 32"><rect x="2" y="5" width="20" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="7" y="5" width="20" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".75"/><rect x="12" y="7" width="15" height="18" rx="4" fill="currentColor" opacity=".35"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12h-2" transform="translate(0 -3)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 017.6-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-retake" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- Step 1: pick a clip -->
+<main id="home" class="screen on">
+  <header class="bar">
+    <span class="brand"><svg><use href="#i-logo"/></svg>AURA</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button">English</button>
+      <button id="lang-ur" type="button">Roman Urdu</button>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="frames" aria-hidden="true"><i></i><i></i><i></i><canvas id="hero-scene" width="540" height="675"></canvas></div>
+    <div class="copy">
+      <h1 data-t="tagline">Open a window on your wall.</h1>
+      <p data-t="sub"></p>
+    </div>
+  </section>
+  <section class="pick">
+    <h2 data-t="pick">Pick a clip to start</h2>
+    <div class="clips" id="home-clips"></div>
+    <p class="note" data-t="privacy"></p>
+  </section>
+</main>
+
+<!-- Steps 2 to 5: the camera -->
+<section id="cam" class="screen" aria-label="Camera">
+  <div class="stage" id="stage">
+    <canvas id="view" width="1080" height="1920"></canvas>
+    <svg id="overlay" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+      <g id="guides"></g>
+      <path id="outline" d=""/>
+      <g id="handles"></g>
+    </svg>
+    <div class="reticle" id="reticle"><svg><use href="#i-target"/></svg></div>
+    <canvas id="loupe" width="240" height="240"></canvas>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <header class="top">
+    <button class="round" id="cam-back" type="button" data-t-label="back"><svg><use href="#i-back"/></svg></button>
+    <ol class="steps" id="steps">
+      <li data-s="aim" data-t="stepAim">Aim</li>
+      <li data-s="fit" data-t="stepFit">Fit</li>
+      <li data-s="check" data-t="stepCheck">Lock</li>
+      <li data-s="record" data-t="stepRec">Record</li>
+    </ol>
+    <button class="chip" id="status" type="button"><b></b><span></span></button>
+  </header>
+
+  <div class="panel" id="panel">
+    <div class="step" data-step="aim">
+      <h3 data-t="aimTitle"></h3>
+      <p data-t="aimBody"></p>
+      <div class="row"><button class="btn ghost" id="aim-center" type="button" data-t="aimCenter"></button></div>
+    </div>
+
+    <div class="step" data-step="fit">
+      <h3 data-t="fitTitle"></h3>
+      <p data-t="fitBody"></p>
+      <div class="row">
+        <div class="seg" role="group"><button id="mode-fit" type="button" data-t="fit"></button><button id="mode-fill" type="button" data-t="fill"></button></div>
+        <label class="slider"><span data-t="zoom"></span><input id="zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="undo" type="button"><svg><use href="#i-undo"/></svg><span data-t="undo"></span></button>
+        <button class="btn" id="fit-next" type="button" data-t="next"></button>
+      </div>
+    </div>
+
+    <div class="step" data-step="check">
+      <h3 data-t="checkTitle"></h3>
+      <p data-t="checkBody"></p>
+      <div class="row">
+        <button class="btn ghost" id="check-adjust" type="button" data-t="adjust"></button>
+        <button class="btn" id="lock" type="button"><svg><use href="#i-lock"/></svg><span data-t="lock"></span></button>
+      </div>
+    </div>
+
+    <div class="step" data-step="record">
+      <p class="hint" id="rec-hint" data-t="recReady"></p>
+      <div class="tools">
+        <button class="tool" id="unlock" type="button"><svg><use href="#i-unlock"/></svg><span data-t="unlock"></span></button>
+        <button class="tool" id="t-sound" type="button" aria-pressed="true"><svg><use href="#i-sound"/></svg><span data-t="sound"></span></button>
+        <button class="tool" id="t-mic" type="button" aria-pressed="false"><svg><use href="#i-mic"/></svg><span data-t="room"></span></button>
+        <button class="tool" id="t-blend" type="button"><svg><use href="#i-sliders"/></svg><span data-t="blend"></span></button>
+        <button class="tool" id="t-swap" type="button"><svg><use href="#i-swap"/></svg><span data-t="swap"></span></button>
+      </div>
+      <div class="shoot">
+        <div class="seg small" role="group"><button id="d10" type="button">10s</button><button id="d15" type="button">15s</button></div>
+        <button class="rec" id="rec" type="button" aria-label="Record"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="prog" id="rec-prog" cx="50" cy="50" r="46"/></svg><i></i></button>
+        <span class="timer" id="rec-time">0.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheets -->
+  <div class="sheet" id="sheet-blend" role="dialog" aria-modal="true" aria-labelledby="blend-h">
+    <h3 id="blend-h" data-t="blendTitle"></h3>
+    <label class="slider"><span data-t="bright"></span><input id="b-bright" type="range" min="0.6" max="1.4" step="0.01" value="1"></label>
+    <label class="slider"><span data-t="warm"></span><input id="b-warm" type="range" min="-1" max="1" step="0.01" value="0"></label>
+    <label class="slider"><span data-t="soft"></span><input id="b-soft" type="range" min="0" max="1" step="0.01" value="0.15"></label>
+    <label class="slider"><span data-t="shade"></span><input id="b-shade" type="range" min="0" max="0.6" step="0.01" value="0.18"></label>
+    <label class="check"><input id="b-depth" type="checkbox" checked><span data-t="depth"></span></label>
+    <button class="btn" type="button" data-close data-t="done"></button>
+  </div>
+  <div class="sheet" id="sheet-clips" role="dialog" aria-modal="true" aria-labelledby="clips-h">
+    <h3 id="clips-h" data-t="clipsTitle"></h3>
+    <p data-t="clipsBody"></p>
+    <div class="clips" id="sheet-clip-list"></div>
+    <button class="btn ghost" type="button" data-close data-t="done"></button>
+  </div>
+  <div class="scrim" id="scrim"></div>
+</section>
+
+<!-- Result -->
+<section id="preview" class="screen" aria-labelledby="pv-h">
+  <header class="bar">
+    <button class="round" id="pv-back" type="button" data-t-label="back"><svg><use href="#i-back"/></svg></button>
+    <h2 id="pv-h" data-t="previewTitle"></h2>
+    <span class="meta" id="pv-meta"></span>
+  </header>
+  <div class="pv"><video id="pv-video" playsinline loop controls></video></div>
+  <div class="actions">
+    <button class="btn" id="pv-save" type="button"><svg><use href="#i-share"/></svg><span data-t="save"></span></button>
+    <a class="btn ghost" id="pv-download" download="aura-reel.mp4"><svg><use href="#i-down"/></svg><span data-t="download"></span></a>
+    <button class="btn ghost" id="pv-retake" type="button"><svg><use href="#i-retake"/></svg><span data-t="retake"></span></button>
+    <button class="btn ghost" id="pv-swap" type="button"><svg><use href="#i-swap"/></svg><span data-t="newClip"></span></button>
+  </div>
+  <p class="note" data-t="savedHint"></p>
+</section>
+
+<!-- No camera -->
+<div class="dialog" id="nocam" role="alertdialog" aria-labelledby="nocam-h">
+  <div>
+    <h3 id="nocam-h" data-t="noCam"></h3>
+    <p data-t="noCamBody"></p>
+    <p class="err" id="nocam-err"></p>
+    <div class="row">
+      <button class="btn ghost" id="nocam-back" type="button" data-t="back"></button>
+      <button class="btn" id="nocam-demo" type="button" data-t="demo"></button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<input id="file" type="file" accept="video/*" hidden>
+<script src="js/vendor/jsfeat.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
